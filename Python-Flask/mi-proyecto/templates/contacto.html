@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Contacto</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<header class="barra">
+
+    <div class="marca">
+        <span class="marca-icono">◆</span>
+        GestorApp
+    </div>
+
+    <nav>
+        <a href="/">Inicio</a>
+        <a href="/clientes">Clientes</a>
+        <a href="/contacto" class="seleccionado">
+            Contacto
+        </a>
+    </nav>
+
+</header>
+
+
+<main class="contenido">
+
+    <section class="titulo-pagina">
+
+        <span class="mini-titulo">
+            INFORMACIÓN
+        </span>
+
+        <h1>Contáctanos</h1>
+
+        <p>
+            Estos son nuestros principales medios
+            de comunicación.
+        </p>
+
+    </section>
+
+
+    <section class="contactos">
+
+        <article class="contacto-card">
+
+            <span class="contacto-icono">✉</span>
+
+            <div>
+                <h3>Correo electrónico</h3>
+                <p>contacto@gmail.com</p>
+            </div>
+
+        </article>
+
+
+        <article class="contacto-card">
+
+            <span class="contacto-icono">☎</span>
+
+            <div>
+                <h3>Teléfono</h3>
+                <p>999 999 999</p>
+            </div>
+
+        </article>
+
+
+        <article class="contacto-card">
+
+            <span class="contacto-icono">⌖</span>
+
+            <div>
+                <h3>Ubicación</h3>
+                <p>Lima, Perú</p>
+            </div>
+
+        </article>
+
+    </section>
+
+</main>
+
+
+<footer>
+    Proyecto Flask · 2026
+</footer>
+
+</body>
+</html>

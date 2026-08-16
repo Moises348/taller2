@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Clientes</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<header class="barra">
+
+    <div class="marca">
+        <span class="marca-icono">◆</span>
+        GestorApp
+    </div>
+
+    <nav>
+        <a href="/">Inicio</a>
+        <a href="/clientes" class="seleccionado">
+            Clientes
+        </a>
+        <a href="/contacto">Contacto</a>
+    </nav>
+
+</header>
+
+
+<main class="contenido">
+
+    <div class="titulo-lista">
+
+        <div>
+
+            <span class="mini-titulo">
+                REGISTROS
+            </span>
+
+            <h1>Clientes</h1>
+
+        </div>
+
+        <a href="{{ url_for('crear_cliente') }}"
+           class="btn-principal">
+
+            + Agregar cliente
+
+        </a>
+
+    </div>
+
+
+    <section class="tabla-contenedor">
+
+        <div class="tabla-cabecera">
+
+            <div>
+                <strong>
+                    Lista de clientes
+                </strong>
+
+                <span>
+                    Registros actuales
+                </span>
+            </div>
+
+        </div>
+
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>#</th>
+                    <th>CLIENTE</th>
+                    <th>CORREO</th>
+                    <th>ACCIONES</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for cliente in clientes %}
+
+                <tr>
+
+                    <td>
+                        {{ cliente.id }}
+                    </td>
+
+                    <td>
+
+                        <div class="cliente">
+
+                            <div class="avatar">
+                                {{ cliente.nombre[0] }}
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    {{ cliente.nombre }}
+                                    {{ cliente.apellido }}
+                                </strong>
+
+                                <small>
+                                    Cliente registrado
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+
+                    <td>
+                        {{ cliente.correo }}
+                    </td>
+
+
+                    <td>
+
+                        <a
+                            href="{{ url_for('editar_cliente', id=cliente.id) }}"
+                            class="accion editar">
+                            Editar
+                        </a>
+
+                        <a
+                            href="{{ url_for('eliminar_cliente', id=cliente.id) }}"
+                            class="accion borrar"
+                            onclick="return confirm('¿Deseas eliminar este cliente?')">
+                            Eliminar
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+</main>
+
+
+<footer>
+    Proyecto Flask · 2026
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% if cliente %}
+            Editar cliente
+        {% else %}
+            Nuevo cliente
+        {% endif %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<header class="barra">
+
+    <div class="marca">
+        <span class="marca-icono">◆</span>
+        GestorApp
+    </div>
+
+    <nav>
+        <a href="/">Inicio</a>
+        <a href="/clientes" class="seleccionado">
+            Clientes
+        </a>
+        <a href="/contacto">Contacto</a>
+    </nav>
+
+</header>
+
+
+<main class="contenido">
+
+    <section class="formulario">
+
+        {% if cliente %}
+
+            <span class="mini-titulo">
+                EDICIÓN
+            </span>
+
+            <h1>Actualizar cliente</h1>
+
+            <p>
+                Modifica la información del cliente.
+            </p>
+
+        {% else %}
+
+            <span class="mini-titulo">
+                NUEVO REGISTRO
+            </span>
+
+            <h1>Agregar cliente</h1>
+
+            <p>
+                Completa los datos para registrar
+                un nuevo cliente.
+            </p>
+
+        {% endif %}
+
+
+        <form method="POST">
+
+            <div class="campo">
+
+                <label>
+                    Nombre
+                </label>
+
+                <input
+                    type="text"
+                    name="nombre"
+                    value="{{ cliente.nombre if cliente else '' }}"
+                    placeholder="Ej. Carlos"
+                    required
+                >
+
+            </div>
+
+
+            <div class="campo">
+
+                <label>
+                    Apellido
+                </label>
+
+                <input
+                    type="text"
+                    name="apellido"
+                    value="{{ cliente.apellido if cliente else '' }}"
+                    placeholder="Ej. Ramirez"
+                    required
+                >
+
+            </div>
+
+
+            <div class="campo">
+
+                <label>
+                    Correo electrónico
+                </label>
+
+                <input
+                    type="email"
+                    name="correo"
+                    value="{{ cliente.correo if cliente else '' }}"
+                    placeholder="correo@ejemplo.com"
+                    required
+                >
+
+            </div>
+
+
+            <div class="acciones-form">
+
+                <a href="/clientes"
+                   class="btn-secundario">
+                    Cancelar
+                </a>
+
+                <button type="submit"
+                        class="btn-principal">
+                    Guardar información
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+
+<footer>
+    Proyecto Flask · 2026
+</footer>
+
+</body>
+</html>

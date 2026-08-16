@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Panel Principal</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="barra">
+
+    <div class="marca">
+        <span class="marca-icono">◆</span>
+        GestorApp
+    </div>
+
+    <nav>
+        <a href="/" class="seleccionado">Inicio</a>
+        <a href="/clientes">Clientes</a>
+        <a href="/contacto">Contacto</a>
+    </nav>
+
+</header>
+
+
+<main class="contenido">
+
+    <section class="hero">
+
+        <div class="hero-texto">
+
+            <span class="mini-titulo">
+                PANEL DE CONTROL
+            </span>
+
+            <h1>
+                Gestiona tu información
+                de manera sencilla.
+            </h1>
+
+            <p>
+                Aplicación web desarrollada con Python,
+                Flask, HTML y CSS.
+            </p>
+
+            <a href="/clientes" class="btn-principal">
+                Administrar clientes
+            </a>
+
+        </div>
+
+        <div class="hero-numero">
+            <span>01</span>
+        </div>
+
+    </section>
+
+
+    <section class="resumen">
+
+        <article class="card">
+
+            <div class="card-icono">
+                👥
+            </div>
+
+            <div>
+                <h3>Clientes</h3>
+                <p>
+                    Registra y administra tus clientes.
+                </p>
+            </div>
+
+            <a href="/clientes">
+                →
+            </a>
+
+        </article>
+
+
+        <article class="card">
+
+            <div class="card-icono">
+                ✉
+            </div>
+
+            <div>
+                <h3>Contacto</h3>
+                <p>
+                    Consulta nuestros datos de contacto.
+                </p>
+            </div>
+
+            <a href="/contacto">
+                →
+            </a>
+
+        </article>
+
+    </section>
+
+</main>
+
+
+<footer>
+    Proyecto Flask · 2026
+</footer>
+
+</body>
+</html>
